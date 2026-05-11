@@ -1,0 +1,100 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #f0f0f0;
+}
+
+.container {
+  text-align: center;
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 400px;
+  margin: 0 auto 20px auto;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.score {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.message {
+  margin-bottom: 10px;
+  height: 20px;
+  color: #d35400;
+  font-weight: bold;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 50px);
+  grid-template-rows: repeat(8, 50px);
+  gap: 5px;
+  background-color: #8d6e63;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 0 auto;
+}
+
+.cell {
+  width: 50px;
+  height: 50px;
+  background-color: #bcaaa4;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.piece {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* Warna Biji Biasa */
+.black {
+  background-color: #000;
+}
+.white {
+  background-color: #fff;
+  border: 1px solid #ccc;
+}
+
+/* Warna CORE (Inti) */
+.core-black {
+  background-color: #ff0000 !important; /* MERAH */
+  border: 2px solid #000;
+  box-shadow: 0 0 10px #ff0000;
+}
+.core-white {
+  background-color: #2ecc71 !important; /* HIJAU */
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px #2ecc71;
+}
+
+.invalid-flash {
+  background-color: #e67e22 !important;
+}
+
+.btn-reset {
+  margin-top: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}

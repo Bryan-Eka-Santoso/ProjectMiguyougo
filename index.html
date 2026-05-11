@@ -1,192 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project AI - Migoyugo Board Game</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-</head>
-<style>
-    body {
-        padding: 3rem 0;
-    }
-
-    .cell:hover {
-        background-color: #EEEEEE;
-    }
-</style>
-
-<body>
-
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permainan Migoyugo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="container">
-        <h1 class="text-center fw-bold mb-5" style="font-size: 4rem;">Migoyugo Board Game</h1>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-3 align-items-center">
-                            <span class="p-3 rounded-circle bg-white shadow-lg"
-                                style="border: 1px solid #BBBBBB;"></span>
-                            <h4 class="fw-bold">White Yugos : 0</h4>
-                        </div>
-                        <h4 class="fw-bold">10 : 00</h4>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-3 align-items-center">
-                            <span class="p-3 rounded-circle bg-dark shadow-lg"
-                                style="border: 1px solid #BBBBBB;"></span>
-                            <h4 class="fw-bold">Black Yugos : 0</h4>
-                        </div>
-                        <h4 class="fw-bold">10 : 00</h4>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8 mt-5">
-                <div class="card">
-                    <div class="card-body">
-                        <div id="mapPermainan"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 mt-5">
-                <div class="card">
-                    <div class="card-body">
-                        <label>Opponent</label>
-                        <select class="form-select mt-1 mb-2">
-                            <option value="">AI - Easy</option>
-                            <option value="">AI - Medium</option>
-                            <option value="">AI - Hard</option>
-                            <option value="">2 Player</option>
-                        </select>
-                        <label>Play As :</label>
-                        <div class="form-check mt-1">
-                            <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault1" checked>
-                            <label class="form-check-label">
-                                White Yugos
-                            </label>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="radioDefault" id="radioDefault2">
-                            <label class="form-check-label">
-                                Black Yugos
-                            </label>
-                        </div>
-                        <div class="d-grid mt-4">
-                            <button class="btn btn-primary fw-semibold">Start</button>
-                        </div>
-                        <div class="d-grid mt-2">
-                            <button class="btn btn-outline-secondary fw-semibold">Reset</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <h1>MIGOYUGO</h1>
+
+      <div class="scoreboard">
+        <div class="score-box" id="p-black">
+          <span>HITAM (P1)</span>
+          <div class="score" id="score-black">0</div>
         </div>
+        <div class="turn-indicator" id="turn-info">Giliran: HITAM</div>
+        <div class="score-box" id="p-white">
+          <span>PUTIH (P2)</span>
+          <div class="score" id="score-white">0</div>
+        </div>
+      </div>
+
+      <div id="game-message" class="message">
+        Selamat Datang! Klik papan untuk mulai.
+      </div>
+
+      <!-- Papan permainan 8x8 -->
+      <div id="board" class="board"></div>
+
+      <button onclick="resetGame()" class="btn-reset">Reset Game</button>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-    <script>
-        let arr = Array(8).fill().map(() => Array(8).fill(''));
-
-        let map = document.getElementById("mapPermainan");
-
-        let html = "";
-
-        html += `<div class="d-flex justify-content-center">`;
-        html += `<div>`;
-
-        html += `<div style="display:flex; margin-left:30px;">`;
-        html += `<div style="width:32px;"></div>`;
-        for (let c = 0; c < 8; c++) {
-            html += `
-            <div style="
-                width:60px;
-                text-align:center;
-            " class="fw-bold">
-                ${String.fromCharCode(97 + c).toUpperCase()}
-            </div>
-        `;
-        }
-        html += `</div>`;
-
-        html += `<div style="display:flex;">`;
-
-        html += `<div style="display:flex; flex-direction:column;">`;
-        for (let i = 0; i < 8; i++) {
-            html += `
-            <div style="
-                width:30px;
-                height:60px;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-            " class="fw-bold">
-                ${i + 1}
-            </div>
-        `;
-        }
-        html += `</div>`;
-
-        html += `<div style="
-        border:2px solid #CCCCCC;
-        border-radius:8px;
-        overflow:hidden;
-        box-shadow:0 4px 10px rgba(0,0,0,0.1);
-    ">`;
-
-        for (let i = 0; i < 8; i++) {
-            html += `<div style="display:flex;">`;
-
-            for (let j = 0; j < 8; j++) {
-
-                html += `
-                <div 
-                    class="cell"
-                    data-row="${i}" 
-                    data-col="${j}"
-                    style="
-                        width:60px;
-                        height:60px;
-                        display:flex;
-                        align-items:center;
-                        justify-content:center;
-                        cursor:pointer;
-                        border:1px solid rgba(0,0,0,0.1);
-                        color:${(i + j) % 2 == 0 ? "black" : "white"};
-                        font-weight:bold;
-                    "
-                >
-                    ${arr[i][j]}
-                </div>
-            `;
-            }
-
-            html += `</div>`;
-        }
-
-        html += `</div>`;
-        html += `</div>`;
-        html += `</div>`;
-        html += `</div>`;
-
-        map.innerHTML = html;
-
-        document.querySelectorAll(".cell").forEach(cell => {
-            cell.addEventListener("click", function () {
-                let row = this.dataset.row;
-                let col = this.dataset.col;
-
-                alert(`Kamu Klik Baris ${parseInt(row) + 1}, Kolom ${String.fromCharCode(97 + col * 1).toUpperCase()}`);
-            });
-        });
-    </script>
-</body>
-
+    <script src="script.js"></script>
+  </body>
 </html>
