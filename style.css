@@ -75,14 +75,125 @@ body {
 
 /* Warna CORE (Inti) */
 .core-black {
-  background-color: #ff0000 !important; /* MERAH */
-  border: 2px solid #000;
-  box-shadow: 0 0 10px #ff0000;
+  background-color: #000;
+  border-radius: 50%;
+  position: relative;
 }
+
+.core-black-circle::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: red;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.core-black-square::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: red;
+  border-radius: 10%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.core-black-oval::after {
+  content: "";
+  width: 20px;
+  height: 15px;
+  background-color: red;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.core-black-triangle::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 0;
+  height: 0;
+
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 15px solid red;
+}
+
 .core-white {
-  background-color: #2ecc71 !important; /* HIJAU */
-  border: 2px solid #fff;
-  box-shadow: 0 0 10px #2ecc71;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  position: relative;
+}
+
+.core-white-circle::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: red;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.core-white-square::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: red;
+  border-radius: 10%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.core-white-oval::after {
+  content: "";
+  width: 20px;
+  height: 15px;
+  background-color: red;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.core-white-triangle::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 0;
+  height: 0;
+
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 15px solid red;
 }
 
 .invalid-flash {

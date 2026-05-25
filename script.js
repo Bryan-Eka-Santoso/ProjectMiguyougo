@@ -52,9 +52,9 @@ function handleMove(r, c) {
       });
     });
     scores[currentPlayer] += patterns.length;
-    placePiece(r, c, currentPlayer, true);
+    placePiece(r, c, currentPlayer, true, patterns.length);
   } else {
-    placePiece(r, c, currentPlayer, false);
+    placePiece(r, c, currentPlayer, false, patterns.length);
   }
 
   // 3. CEK APAKAH MENANG (Punya 4 Core Berderet)
@@ -74,7 +74,7 @@ function handleMove(r, c) {
   if (movedAsCore) {
     showMessage(`MANTAP! +${patterns.length} Poin`);
   } else {
-    showMessage("Gerakan berhasil");
+    showMessage("");
   }
 
   // 4. Ganti giliran
@@ -193,17 +193,40 @@ function getValidPatterns(r, c, color) {
   return found;
 }
 
-function placePiece(r, c, color, isCore) {
+function placePiece(r, c, color, isCore, patternCount = 1) {
   const cell = boardElement.children[r * 8 + c];
   const piece = document.createElement("div");
   piece.classList.add("piece");
+
   if (isCore) {
     board[r][c] = `core-${color}`;
+
+    // Base core
     piece.classList.add(color === "black" ? "core-black" : "core-white");
+
+    // Bentuk berdasarkan jumlah deret
+    if (patternCount === 1) {
+      piece.classList.add(
+        color === "black" ? "core-black-circle" : "core-white-circle",
+      );
+    } else if (patternCount === 2) {
+      piece.classList.add(
+        color === "black" ? "core-black-oval" : "core-white-oval",
+      );
+    } else if (patternCount === 3) {
+      piece.classList.add(
+        color === "black" ? "core-black-triangle" : "core-white-triangle",
+      );
+    } else if (patternCount >= 4) {
+      piece.classList.add(
+        color === "black" ? "core-black-square" : "core-white-square",
+      );
+    }
   } else {
     board[r][c] = color;
     piece.classList.add(color);
   }
+
   cell.appendChild(piece);
 }
 
@@ -239,7 +262,7 @@ function resetGame() {
   currentPlayer = "black";
   initBoard();
   updateUI();
-  messageElement.innerText = "Game di-reset!";
+  messageElement.innerText = "Game Di-reset!";
 }
 
 initBoard();
