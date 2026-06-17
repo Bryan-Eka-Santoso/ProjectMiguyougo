@@ -5,42 +5,143 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Permainan Migoyugo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <div id="mode-modal" class="modal">
-    <div class="modal-content">
-      <h2>Pilih Mode Bermain</h2>
-      <button onclick="startGame('pvp')" class="btn-mode">Player vs Player</button>
-      <button onclick="startGame('pve')" class="btn-mode">Player vs Bot (AI)</button>
-    </div>
-  </div>
-  <div class="container">
-    <h1>Migoyugo</h1>
+  <div class="container py-4 text-center">
+    <div class="scoreboard card shadow-sm p-3 mx-auto">
+      <div class="row align-items-center text-center g-3">
+        <!-- BLACK -->
+        <div class="col-12 col-md-4">
+          <div class="score-box">
+            <div class="fs-5 fw-bold text-uppercase">
+              ⚫ BLACK
+            </div>
+            <small class="text-muted">
+              Yugos
+            </small>
+            <div class="score" id="score-black">
+              0
+            </div>
+          </div>
+        </div>
 
-    <div class="scoreboard">
-      <div class="score-box" id="p-black">
-        <span>BLACK (P1)</span>
-        <div class="score" id="score-black">0</div>
-      </div>
-      <div class="turn-indicator" id="turn-info">Giliran: BLACK</div>
-      <div class="score-box" id="p-white">
-        <span>WHITE (P2)</span>
-        <div class="score" id="score-white">0</div>
+        <!-- TURN -->
+        <div class="col-12 col-md-4">
+          <div class="turn-indicator">
+            <div class="badge text-bg-dark rounded-pill px-4 py-3 fs-6" id="turn-info">
+              Giliran: BLACK
+            </div>
+          </div>
+        </div>
+
+        <!-- WHITE -->
+        <div class="col-12 col-md-4">
+          <div class="score-box">
+            <div class="fs-5 fw-bold text-uppercase">
+              ⚪ WHITE
+            </div>
+            <small class="text-muted">
+              Yugos
+            </small>
+            <div class="score" id="score-white">
+              0
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div id="game-message" class="message">
+    <div id="game-message" class="message alert alert-warning py-2 my-3">
       Selamat Datang! Klik Papan Untuk Mulai.
     </div>
 
-    <!-- Papan permainan 8x8 -->
-    <div id="board" class="board"></div>
+    <!-- Papan Permainan -->
+    <div class="game-layout">
 
-    <button onclick="resetGame()" class="btn-reset">Reset Game</button>
+      <!-- MOVE HISTORY -->
+      <div class="history-panel">
+        <h3>Move History</h3>
+
+        <div id="move-history" class="history-list">
+          <!-- Diisi JS -->
+        </div>
+
+        <div class="history-actions">
+          <button class="btn btn-primary" onclick="undoGame()">
+            <i class="bi bi-arrow-return-left"></i> Undo
+          </button>
+        </div>
+      </div>
+
+      <!-- BOARD -->
+      <div class="board-section">
+
+        <div class="board-wrapper">
+
+          <div class="board-y-axis">
+            <span>8</span>
+            <span>7</span>
+            <span>6</span>
+            <span>5</span>
+            <span>4</span>
+            <span>3</span>
+            <span>2</span>
+            <span>1</span>
+          </div>
+
+          <div id="board" class="board shadow mx-auto"></div>
+
+          <div class="board-x-axis">
+            <span>a</span>
+            <span>b</span>
+            <span>c</span>
+            <span>d</span>
+            <span>e</span>
+            <span>f</span>
+            <span>g</span>
+            <span>h</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <button onclick="resetGame()" class="btn-reset btn btn-dark mt-5 px-5">
+      <i class="bi bi-arrow-clockwise"></i> Reset Game
+    </button>
   </div>
 
+  </div>
+
+  <div id="mode-modal" class="modal">
+    <div class="modal-content card shadow-lg border-0 rounded-4">
+      <h2 class="mb-4 fw-bold">
+        Pilih Mode Permainan
+      </h2>
+
+      <p class="text-muted mb-4">
+        Tentukan lawan yang ingin kamu hadapi.
+      </p>
+
+      <button class="btn-mode btn btn-outline-dark w-100 mb-3" onclick="startGame('pvp')">
+        👥 Player vs Player
+      </button>
+      <button class="btn-mode btn btn-outline-dark w-100" onclick="startGame('pve')">
+        🤖 Player vs Bot
+      </button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
   <script src="script.js"></script>
 </body>
 

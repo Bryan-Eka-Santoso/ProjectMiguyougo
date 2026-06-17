@@ -1,39 +1,38 @@
 body {
   font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: #f8f9fa;
   min-height: 100vh;
-  margin: 0;
-  background-color: #f0f0f0;
 }
 
-.container {
-  text-align: center;
-}
+/* ========================= */
+/* HTML SAJA (AMAN DIUBAH)   */
+/* ========================= */
 
 .scoreboard {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  width: 400px;
-  margin: 0 auto 20px auto;
-  background: #fff;
-  padding: 10px;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+
+  width: 100%;
 }
 
 .score {
-  font-size: 24px;
-  font-weight: bold;
+  font-size: 2rem;
+
+  font-weight: 700;
+}
+
+.turn-indicator {
+  display: flex;
+
+  justify-content: center;
+}
+
+.score-box {
+  min-width: 100px;
 }
 
 .message {
-  margin-bottom: 10px;
-  height: 20px;
-  color: #d35400;
-  font-weight: bold;
+  max-width: 450px;
+  margin: auto;
 }
 
 .board {
@@ -41,152 +40,276 @@ body {
   grid-template-columns: repeat(8, 50px);
   grid-template-rows: repeat(8, 50px);
   gap: 5px;
-  background-color: #8d6e63;
+
+  width: fit-content;
+
+  background: #795548;
   padding: 10px;
-  border-radius: 5px;
-  margin: 0 auto;
+  border-radius: 12px;
 }
+
+.board-wrapper {
+  position: relative;
+
+  width: fit-content;
+
+  margin: auto;
+}
+
+.board-y-axis {
+  position: absolute;
+
+  left: -25px;
+
+  top: 10px;
+
+  height: calc(8 * 50px + 7 * 5px);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  color: #6c757d;
+
+  font-size: 0.85rem;
+}
+
+.board-x-axis {
+  position: absolute;
+
+  left: 10px;
+
+  bottom: -25px;
+
+  width: calc(8 * 50px + 7 * 5px);
+
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #6c757d;
+
+  font-size: 0.85rem;
+}
+
+.game-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.history-panel {
+  width: 250px;
+
+  height: 455px; /* sesuaikan dengan tinggi papan */
+
+  background: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+  padding: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.history-panel h3 {
+  margin-bottom: 15px;
+
+  font-weight: 700;
+}
+
+.history-list {
+  flex: 1;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+  padding-right: 10px;
+}
+
+.history-actions {
+  margin-top: 15px;
+
+  display: flex;
+
+  gap: 10px;
+}
+
+.history-row {
+  display: grid;
+
+  grid-template-columns: 40px 1fr 1fr;
+
+  margin-bottom: 10px;
+
+  align-items: center;
+
+  font-size: 1.1rem;
+}
+
+.history-turn {
+  font-weight: bold;
+
+  color: #666;
+}
+
+.history-move {
+  padding-left: 10px;
+}
+
+.history-core {
+  color: red;
+  font-weight: bold;
+}
+
+.history-actions button {
+  flex: 1;
+}
+
+.btn-reset {
+  min-width: 150px;
+}
+
+/* ========================= */
+/* CLASS DIPAKAI JS          */
+/* JANGAN GANTI NAMA CLASS   */
+/* ========================= */
 
 .cell {
   width: 50px;
   height: 50px;
-  background-color: #bcaaa4;
-  border-radius: 3px;
+
+  background: #bcaaa4;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
+  border-radius: 8px;
+
   cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.cell:hover {
+  transform: scale(1.05);
 }
 
 .piece {
   width: 40px;
   height: 40px;
+
   border-radius: 50%;
+
+  transition: 0.2s;
 }
 
-/* Warna Biji Biasa */
+/* Bidak */
+
 .black {
-  background-color: #000;
+  background: #000;
 }
+
 .white {
-  background-color: #fff;
-  border: 1px solid #ccc;
+  background: #fff;
+  border: 1px solid #dee2e6;
 }
 
-/* Warna CORE (Inti) */
-.core-black {
-  background-color: #000;
-  border-radius: 50%;
+/* CORE */
+
+.core-black,
+.core-white {
   position: relative;
-}
-
-.core-black-circle::after {
-  content: "";
-  width: 15px;
-  height: 15px;
-  background-color: red;
   border-radius: 50%;
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
-.core-black-square::after {
-  content: "";
-  width: 15px;
-  height: 15px;
-  background-color: red;
-  border-radius: 10%;
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.core-black-oval::after {
-  content: "";
-  width: 20px;
-  height: 15px;
-  background-color: red;
-  border-radius: 50%;
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-.core-black-triangle::after {
-  content: "";
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: 0;
-  height: 0;
-
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-bottom: 15px solid red;
+.core-black {
+  background: #000;
 }
 
 .core-white {
-  background-color: #fff;
-  border: 1px solid #ccc;
-  border-radius: 50%;
-  position: relative;
+  background: #fff;
+  border: 1px solid #dee2e6;
 }
 
+/* Circle */
+
+.core-black-circle::after,
 .core-white-circle::after {
   content: "";
+
   width: 15px;
   height: 15px;
-  background-color: red;
+
+  background: red;
+
   border-radius: 50%;
 
   position: absolute;
+
   top: 50%;
   left: 50%;
+
   transform: translate(-50%, -50%);
 }
 
+/* Square */
+
+.core-black-square::after,
 .core-white-square::after {
   content: "";
+
   width: 15px;
   height: 15px;
-  background-color: red;
-  border-radius: 10%;
+
+  background: red;
+
+  border-radius: 4px;
 
   position: absolute;
+
   top: 50%;
   left: 50%;
+
   transform: translate(-50%, -50%);
 }
 
+/* Oval */
+
+.core-black-oval::after,
 .core-white-oval::after {
   content: "";
+
   width: 20px;
   height: 15px;
-  background-color: red;
+
+  background: red;
+
   border-radius: 50%;
 
   position: absolute;
+
   top: 50%;
   left: 50%;
+
   transform: translate(-50%, -50%);
 }
 
+/* Triangle */
+
+.core-black-triangle::after,
 .core-white-triangle::after {
   content: "";
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 
   width: 0;
   height: 0;
@@ -194,65 +317,51 @@ body {
   border-left: 10px solid transparent;
   border-right: 10px solid transparent;
   border-bottom: 15px solid red;
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
 }
+
+/* Invalid move */
 
 .invalid-flash {
-  background-color: #e67e22 !important;
+  background: #ffc107 !important;
 }
 
-.btn-reset {
-  margin-top: 20px;
-  padding: 10px 20px;
-  cursor: pointer;
-  background-color: #333;
-  color: white;
-  border: none;
-  border-radius: 5px;
-}
-
-
-/* --- CSS Modal Pemilihan Mode --- */
 .modal {
-  display: flex;
+  display: none;
+
   position: fixed;
-  z-index: 10;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6);
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.5);
+
   justify-content: center;
+
   align-items: center;
+
+  z-index: 9999;
 }
 
 .modal-content {
-  background-color: #fff;
-  padding: 30px;
-  border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
+  background: white;
 
-.modal-content h2 {
-  margin-top: 0;
-  color: #333;
+  width: 90%;
+
+  max-width: 400px;
+
+  padding: 2rem;
+
+  text-align: center;
 }
 
 .btn-mode {
-  display: block;
-  width: 100%;
-  margin: 10px 0;
-  padding: 15px;
-  font-size: 16px;
-  font-weight: bold;
-  background-color: #8d6e63;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
+  font-weight: 600;
 
-.btn-mode:hover {
-  background-color: #6d4c41;
+  padding: 0.75rem;
 }
