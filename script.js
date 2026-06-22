@@ -520,7 +520,22 @@ function resetGame() {
 
 function makeAIMove() {
   const depth = 3;
+
+  // Mulai hitung waktu
+  const startTime = performance.now();
+
   let bestMove = getMinimaxMove(board, depth);
+
+  // Selesai hitung waktu
+  const endTime = performance.now();
+
+  const thinkingTime = endTime - startTime;
+
+  console.log(
+    `AI berpikir selama ${thinkingTime.toFixed(2)} ms (${(
+      thinkingTime / 1000
+    ).toFixed(3)} detik)`,
+  );
 
   if (bestMove) {
     handleMove(bestMove.r, bestMove.c);
